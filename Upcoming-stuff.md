@@ -1,3 +1,4 @@
+* Dub support
 * Guides to contributing
 * Guides to using Diamond standa-alone, as web-service and as web-site
 * View support for stand-alone (Currently only supported for web-site.
