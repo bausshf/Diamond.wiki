@@ -141,6 +141,7 @@ You must import all controller modules within this file. Otherwise Diamond will 
 		super(request, response, route);
 		
 		mapAction(HTTPMethod.GET, "JsonTest", &jsonTest);
+		mapAction(HTTPMethod.GET, "JsonTest2", &jsonTest2);
 	  }
 
 	  private:
@@ -153,7 +154,12 @@ You must import all controller modules within this file. Otherwise Diamond will 
 		}});
 	  }
 
-          // model to json
+	  /// Route: /Test/JsonTest2
+	  Status jsonTest2() {
+    	  	import models;
+    
+    	  	return json(new Test("Hello Diamond!", 42));
+  	  }
 	}
 
 The constructor of a controller should be used to map actions.
@@ -186,7 +192,7 @@ Controllers are automatically instantiated internally by Diamond.
 		}
 		
 		override void onHttpError(HTTPServerRequest request, HTTPServerResponse response, HTTPServerErrorInfo error) {
-			import app : serverSettings;
+			import diamondapp : serverSettings;
 
 			foreach (headerKey,headerValue; serverSettings.defaultHeaders) {
 				response.headers[headerKey] = headerValue;
