@@ -307,7 +307,7 @@ The public folder is the folder where static files are placed. Static files are 
 
 # views\home.dd
 
-	@(The home view)
+	@*The home view*
 	@[
 	  layout:
 		layout
