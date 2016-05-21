@@ -234,29 +234,21 @@ For webservices it isn't necessary to declare models in the models package, howe
 
 	/// Test model.
 	class Test {
-	  private:
-	  /// foo.
-	  string _foo;
-          /// bar.
-          int _bar;
-
 	  public:
+	  /// foo.
+	  immutable(string) _foo;
+	  /// bar.
+	  immutable(int) _bar;
+
 	  /**
 	  * Creates a new instance of the test model.
 	  * Params:
 	  *   foo = Foo.
-          *   bar = Bar.
+		  *   bar = Bar.
 	  */
 	  this(string foo, int bar) {
-		_foo = foo;
-                _bar = bar;
-	  }
-
-	  @property {
-		/// Gets foo.
-		auto foo() { return _foo; }
-
-                auto bar() { return _bar; }
+		_foo = cast(immutable)foo;
+		_bar = cast(immutable)bar;
 	  }
 	}
 
