@@ -2,7 +2,7 @@ To use Diamond for a website you must have dub installed.
 
 If it's the first time you use Diamond, then it's recommended to follow the guide below.
 
-If you're already familiar with dub then an empty project corresponding the below can be found here:
+If you're already familiar with Diamond then an empty project corresponding the below can be found here:
 
 https://github.com/bausshf/DiamondEmptySite/
 
@@ -214,7 +214,7 @@ The web module should be used to declare internal configurations or handle speci
 
 You can use *onBeforeRequest* to process requests before they start handling stuff such as views etc.
 
-You can use *onAfterRequest* to process sucessfully handled requests before the respond is sent.
+You can use *onAfterRequest* to process sucessfully handled requests before the response is sent.
 
 You can use *onHttpError* to handle errors. This is typically used to generate the error view.
 
