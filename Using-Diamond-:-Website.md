@@ -343,6 +343,8 @@ Each member must be separated by a line of "---"
 
 *placeHolders* is an associative array of place-holders. It supports the full associative array syntax in D as it translates it directly as such.
 
+# Building
+
 To compile the project simply use the following dub command
 
     dub build
