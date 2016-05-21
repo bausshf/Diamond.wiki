@@ -88,7 +88,9 @@ Explanations of them are right below.
 
 *port* is the port that should be bound to.
 
-*defaultHeaders* are all default headers to append to the responses headers. 
+*defaultHeaders* are all default headers to append to the responses headers.
+
+The web-runtime.json file must be placed in the same folder as the compiled executable.
 
 # config\web-build.json
 
