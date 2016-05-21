@@ -1,4 +1,3 @@
-* Guide to using Diamond as a web-service
 * Guide to using Diamond as stand-alone
 * View support for stand-alone (Currently only supported for web-site.)
 * Website for Diamond
