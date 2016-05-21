@@ -4,7 +4,7 @@ If it's the first time you use Diamond, then it's recommended to follow the guid
 
 If you're already familiar with Diamond then an empty project corresponding the below can be found here:
 
-https://github.com/bausshf/ -- coming soon ...
+https://github.com/bausshf/DiamondEmptyService
 
 Just download the project as zip.
 
