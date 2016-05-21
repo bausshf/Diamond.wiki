@@ -95,6 +95,8 @@ Explanations of them are right below.
 
 *defaultHeaders* are all default headers to append to the responses headers. (Note these are not appended to the static files headers.)
 
+The web-runtime.json file must be placed in the same folder as the compiled executable.
+
 # config\web-build.json
 
 	{
