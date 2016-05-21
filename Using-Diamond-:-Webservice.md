@@ -236,9 +236,9 @@ For webservices it isn't necessary to declare models in the models package, howe
 	class Test {
 	  public:
 	  /// foo.
-	  immutable(string) _foo;
+	  string foo;
 	  /// bar.
-	  immutable(int) _bar;
+	  int bar;
 
 	  /**
 	  * Creates a new instance of the test model.
@@ -247,8 +247,8 @@ For webservices it isn't necessary to declare models in the models package, howe
 		  *   bar = Bar.
 	  */
 	  this(string foo, int bar) {
-		_foo = cast(immutable)foo;
-		_bar = cast(immutable)bar;
+		this.foo = foo;
+		this.bar = bar;
 	  }
 	}
 
