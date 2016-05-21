@@ -42,7 +42,7 @@ Explanations of them are right below.
 		"license": "http://mydiamondwebsiteproject.com/license",
 		"dependencies": {
 			"vibe-d": "~>0.7.28",
-			"diamond": "~>0.2.2"
+			"diamond": "~>0.2.3"
 		},
 		"versions": ["VibeDefaultMain", "WebService"],
 		"sourcePaths": ["core", "models", "controllers"],
