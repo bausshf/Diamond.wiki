@@ -4,7 +4,7 @@ If it's the first time you use Diamond, then it's recommended to follow the guid
 
 If you're already familiar with Diamond then an empty project corresponding the below can be found here:
 
-https://github.com/bausshf/ *coming soon*
+https://github.com/bausshf/DiamondEmptyStandAlone
 
 Just download the project as zip.
 
@@ -34,7 +34,7 @@ Explanations of them are right below.
 
 	{
 		"name": "diamondproject",
-		"description": "A diamond webservice project",
+		"description": "A diamond stand-alone project",
 		"authors": ["Jacob Jensen"],
 		"homepage": "http://mydiamondwebsiteproject.com/",
 		"license": "http://mydiamondwebsiteproject.com/license",
