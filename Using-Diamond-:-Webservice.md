@@ -88,7 +88,7 @@ Explanations of them are right below.
 
 *port* is the port that should be bound to.
 
-*defaultHeaders* are all default headers to append to the responses headers. (Note these are not appended to the static files headers.)
+*defaultHeaders* are all default headers to append to the responses headers. 
 
 # config\web-build.json
 
