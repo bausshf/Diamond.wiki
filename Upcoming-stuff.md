@@ -3,3 +3,4 @@
 * Website for Diamond
 * Documentation for Diamond
 * More wiki pages to describe and help the usage of Diamond
+* Better error messages (Specify views etc.)
