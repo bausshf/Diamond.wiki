@@ -109,9 +109,240 @@ Explanations of them are right below.
 
 *name* is the name of the project.
 
-*views* are all the views associated with the project.
+*views* are all the views associated with the project. Note: the final class of a view can be retrieved with the type view_VIEWNAMEHERE
 
 *homeRoute* is the route used to get to the home page. It's an alternative route to "/"
 
 *staticFileRoute* is a route used to get to the static files. (The public folder)
 
+# controllers\package.d
+
+	module controllers;
+
+	public {
+	  import controllers.homecontroller;
+	}
+
+You must import all controller modules within this file. Otherwise Diamond will be unable to locate your controllers.
+
+# controllers\homecontroller.d
+
+	/**
+	* Module for the home controller.
+	*/
+	module controllers.homecontroller;
+
+	import vibe.d;
+
+	import diamond.controllers;
+
+	import models.home;
+
+	/// The controller for the home view.
+	final class HomeController(TView) : Controller!TView {
+	  public:
+	  final:
+	  /**
+	  * Creates a new instance of the home controller.
+	  * Params:
+	  *   view =  The view assocaited with the controller.
+	  */
+	  this(TView view) {
+		super(view);
+
+		mapDefault(&home);
+	  }
+
+	  private:
+	  /// Route: / | /home
+	  Status home() {
+		view.model = new Home("Home");
+
+		return Status.success;
+	  }
+	}
+
+The constructor of a controller should be used to map actions.
+For more information view the Diamond documentation.
+
+All controller methods must return "Status" which indicates the status of the call.
+
+Controllers are automatically instantiated internally by Diamond. A controller can be used by multiple views, however template constraints can be placed upon the *TView* template argument. *TView* will always correspond to the view implementing the controller.
+
+# core\web.d
+
+	module web;
+
+	import vibe.d;
+
+	import diamondapp; // To retrieve views ...
+
+	import diamond.configurations.websettings;
+
+	class DiamondProjectSettings : WebSettings {
+		public:
+		this() {
+			super();
+		}
+		
+		override bool onBeforeRequest(HTTPServerRequest request, HTTPServerResponse response) {
+			return true;
+		}
+		
+		override void onAfterRequest(HTTPServerRequest request, HTTPServerResponse response) {
+			// ...
+		}
+		
+		override void onHttpError(HTTPServerRequest request, HTTPServerResponse response, HTTPServerErrorInfo error) {
+			auto page = cast(view_errors)getView(request, response, ["errors"], false);
+
+			foreach (headerKey,headerValue; serverSettings.defaultHeaders) {
+				response.headers[headerKey] = headerValue;
+			}
+
+			response.statusCode = error.code;
+			response.bodyWriter.write(page.generate(error));
+		}
+	}
+
+	shared static this() {
+		WebSettings.initialize(new DiamondProjectSettings);
+	}
+
+The web module should be used to declare internal configurations or handle specific "events".
+
+You can use *onBeforeRequest* to process requests before they start handling stuff such as views etc.
+
+You can use *onAfterRequest* to process sucessfully handled requests before the respond is sent.
+
+You can use *onHttpError* to handle errors. This is typically used to generate the error view.
+
+# models\package.d
+
+	module models;
+
+	public {
+	  import models.home;
+	}
+
+Just like controllers, you must declare all models in this file. Otherwise Diamond won't be able to locate the models. This only counts for models that views use.
+
+# models\home.d
+
+	/**
+	* Module for the home model.
+	*/
+	module models.home;
+
+	/// The model for the home view.
+	class Home {
+	  private:
+	  /// The title.
+	  string _title;
+
+	  public:
+	  /**
+	  * Creates a new instance of the home model.
+	  * Params:
+	  *   title = The title of the home view.
+	  */
+	  this(string title) {
+		_title = title;
+	  }
+
+	  @property {
+		/// Gets the title.
+		auto title() { return _title; }
+	  }
+	}
+
+# public
+
+The public folder is the folder where static files are placed. Static files are files such as images, css, javascript etc. that the browser should always be able to retrieve directly.
+
+# views\layout.dd
+
+	@<doctype>
+	<html>
+	<head>
+	  <title>@<title></title>
+	</head>
+	<body>
+	  @<view>
+	</body>
+	</html>
+
+*doctype* is a default placeholder for the default document-type provided by Diamond.
+
+*title* is the placeholder for the title.
+
+*view* is the placeholder for the view that uses this page as a layout page.
+
+# views\errors.dd
+
+	@[
+	  layout:
+		layout
+	---
+	  model:
+		HTTPServerErrorInfo
+	---
+	  placeHolders:
+		["title" : "Error - " ~ to!string(model.code)]
+	]
+	<b>Message:</b> @=model.code;
+
+	@:if (model.message && model.message.length) {
+		&nbsp;- @=model.message;
+	}
+
+	@:if (model.code != 404 && model.code > 299 && model.exception) {
+		<br>
+		<b>Exception:</b> @=model.exception.toString()
+			.replace("\r", "")
+			.replace("\n", "<br>")
+			.replace(" at ", " at<br>")
+			.replace(" in ", " in<br>");
+	}
+
+# views\home.dd
+
+	@(The home view)
+	@[
+	  layout:
+		layout
+	---
+	  model:
+		Home
+	---
+	  controller:
+		HomeController
+	---
+	  route:
+		home
+	---
+	  placeHolders:
+		["title" : model.title]
+	]
+	<p> Hello World!</p>
+
+# Notice for views
+
+The first block you encounter is the metadata block.
+The metadata block is used to declare metadata configurations for the view.
+It's entirely optional to have a metadata block and usually not declared for partial views. Unless they need static place holders. All members of the metadata block are optional.
+Each member must be separated by a line of "---"
+
+*layout* is the name of the view to use as a layout page.
+
+*model* is the name of the model to use for the view.
+
+*controller* is the name of the controller to use for the view.
+
+*route* is the name of the route to use for the view.
+
+*placeHolders* is an associative array of place-holders. It supports the full associative array syntax in D as it translates it directly as such.
+
+To compile the project simply use the following dub command
+
+    dub build
