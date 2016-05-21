@@ -3,7 +3,8 @@ To use Diamond for a website you must have dub installed.
 If it's the first time you use Diamond, then it's recommended to follow the guide below.
 
 If you're already familiar with dub then an empty project corresponding the below can be found here:
-*github to empty project*
+
+https://github.com/bausshf/DiamondEmptySite/
 
 Just download the project as zip.
 
