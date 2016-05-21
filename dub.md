@@ -11,3 +11,5 @@ It's recommended to use the latest stable version of Diamond.
 Pre-releases are never stable versions.
 
 The current latest stable version is: 0.2.2
+
+For more information visit: https://code.dlang.org/packages/diamond
