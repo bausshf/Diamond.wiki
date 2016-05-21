@@ -21,6 +21,7 @@ There is one exception to the above, which is for getter properties.
 
 
 *Invalid:*
+
     if (foo) {
     } else {
     }
