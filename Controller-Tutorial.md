@@ -29,7 +29,9 @@ Default actions, mandatory actions and regular actions. A controller can only ha
 
 Routing for controllers are as following:
 
-	/{controller-route|view-route}/{action}
+	/{controller-route|view-route}/{action}/{params}
+
+Note: Instead of using params, you can use query strings.
 
 * void mapDefault(Action fun);
 * void mapDefault(Status delegate() d);
@@ -81,6 +83,8 @@ In this case *defaultAction* will be used to tell the user he needs to specify a
 		return json(data); // Returns the data as a json response
 	}
 
+*getData* can be called like */MyView/GetData/10000* where MyView is the view we call the action from, GetData is the route to the mapped action and 10000 is the first parameter specified.
+
 # 7. saveData
 
 	Status saveData() {
@@ -93,6 +97,8 @@ In this case *defaultAction* will be used to tell the user he needs to specify a
 			"success": true
 		}});
 	}
+
+*saveData* can be called like */MyView/SaveData/10000* where MyView is the view we call the action from, GetData is the route to the mapped action and 10000 is the first parameter specified. The body of the request should be json data to save.
 
 For webservices you don't need to specify view to retrieve params, request, response etc.
 
