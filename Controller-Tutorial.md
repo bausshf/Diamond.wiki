@@ -98,7 +98,7 @@ In this case *defaultAction* will be used to tell the user he needs to specify a
 		}});
 	}
 
-*saveData* can be called like */MyView/SaveData/10000* where MyView is the view we call the action from, GetData is the route to the mapped action and 10000 is the first parameter specified. The body of the request should be json data to save.
+*saveData* can be called like */MyView/SaveData/10000* where MyView is the view we call the action from, SaveData is the route to the mapped action and 10000 is the first parameter specified. The body of the request should be json data to save.
 
 For webservices you don't need to specify view to retrieve params, request, response etc.
 
