@@ -39,7 +39,7 @@ Explanations of them are right below.
 		"homepage": "http://mydiamondwebsiteproject.com/",
 		"license": "http://mydiamondwebsiteproject.com/license",
 		"dependencies": {
-			"diamond": "~>0.2.31"
+			"diamond": "~>0.2.32"
 		},
 		"sourcePaths": ["src", "models"],
 		"stringImportPaths": ["views", "config"],
