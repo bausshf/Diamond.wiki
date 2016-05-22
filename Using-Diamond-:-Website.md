@@ -47,7 +47,7 @@ Explanations of them are right below.
 		"license": "http://mydiamondwebsiteproject.com/license",
 		"dependencies": {
 			"vibe-d": "~>0.7.28",
-			"diamond": "~>0.2.3"
+			"diamond": "~>0.2.31"
 		},
 		"versions": ["VibeDefaultMain", "WebServer"],
 		"sourcePaths": ["core", "models", "controllers"],
