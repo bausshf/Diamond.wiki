@@ -28,7 +28,7 @@ Diamond will not escape variables. However they can be escaped with the escape f
 
     @:escape(model.message);
 
-    In 0.2.4 it'll be possible to escape variables / expressions using the syntax @$=model.message;
+In 0.2.4 it'll be possible to escape variables / expressions using the syntax @$=model.message;
 
 ## Expression (Unencoded)
 
