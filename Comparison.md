@@ -26,7 +26,9 @@ Based on: http://haacked.com/archive/2011/01/06/razor-syntax-quick-reference.asp
 
 Diamond will not escape variables. However they can be escaped with the escape function.
 
-    @:escape(model.message)
+    @:escape(model.message);
+
+    In 0.2.4 it'll be possible to escape variables / expressions using the syntax @$=model.message;
 
 ## Expression (Unencoded)
 
