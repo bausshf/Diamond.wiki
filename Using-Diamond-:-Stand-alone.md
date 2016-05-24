@@ -103,6 +103,7 @@ Each member must be separated by a line of "---"
 
 *placeHolders* is an associative array of place-holders. It supports the full associative array syntax in D as it translates it directly as such.
 
+Please view the website guide for an example on metadata implementation.
 # src\main.d
 
     module main;
