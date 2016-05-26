@@ -7,9 +7,5 @@
 * Tons of example projects
 * Routing by attributes
 
-## Battle plan for better error messages
-
-* Rewrite the whole view generation
-  * A mixin per view and not a shared mixin for all views as it is now
-  * Match errors with the mixin associated with the view parsed
-  * Match errors with the specific code in the view that fails to compile
+## Flowchart for new parsing and handling of views, to produce better view error messages, compilation and code maintainability
+![Diamond Flowchart](http://i.imgur.com/LOwMA5Y.png)
