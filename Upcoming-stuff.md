@@ -6,7 +6,7 @@
 * Tutorials - *Planned in the near future*
 * Tons of example projects - *These comes once in a while*
 * Controller actions by attributes *Planned for 0.4.0* (Previously planned for 0.3.1, but unfortunately they're breaking changes for controllers.)
-* @HttpAuthenticate(authfunc) (Creates a mandatory action for authentication. The attribute is plaed upon a controller.
+* @HttpAuthenticate(authfunc) (Creates a mandatory action for authentication. The attribute is placed upon a controller.
   * authfunc:
     * Status authFunc(TView,TController)(Controller!(TView,TController) controller);
   * *Planned for 0.5.0*
