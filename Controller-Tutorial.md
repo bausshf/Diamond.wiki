@@ -102,4 +102,19 @@ In this case *defaultAction* will be used to tell the user he needs to specify a
 
 For webservices you don't need to specify view to retrieve params, request, response etc.
 
+## Redirection
+
+You can redirect to a specific url directly from a controller. However you must either return directly during the redirect call or manually return with *Status.end* afterwards. The redirect call already returns *Staus.end* to you.
+
+Example:
+```
+Status someCall() {
+    if (!isLoggedIn(view.request)) {
+        return redirectTo("/login");
+    }
+
+    return Status.success;
+}
+```
+
 That's about it, how to create a controller.
