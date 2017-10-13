@@ -9,4 +9,4 @@
 * @HttpAuthenticate(authfunc) (Creates a mandatory action for authentication. The attribute is placed upon a controller.
   * authfunc:
     * Status authfunc(TView,TController)(Controller!(TView,TController) controller);
-  * *Planned for 0.5.0*
+  * *Planned for 0.4.1*
