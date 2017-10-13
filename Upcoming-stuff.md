@@ -8,5 +8,5 @@
 * Controller actions by attributes *Planned for 0.4.0* (Previously planned for 0.3.1, but unfortunately they're breaking changes for controllers.)
 * @HttpAuthenticate(authfunc) (Creates a mandatory action for authentication. The attribute is plaed upon a controller.
   * authfunc:
-    * Status authFunc(Controller!(TView,TController) controller);
+    * Status authFunc(TView,TController)(Controller!(TView,TController) controller);
   * *Planned for 0.5.0*
