@@ -9,6 +9,13 @@ Controllers are simply classes that inherit from the *Controller* class. To crea
 	final class MyController(TView) : Controller!TView {
 	}
 
+*After v0.4.0*
+
+```
+final class MyController(TView) : Controller(TView,MyController!TView) {
+}
+```
+
 The entry route for a controller is always the view that it inherits. For webservices it's of course the name given to the controller. This means that controllers for websites are more dynamically, as they aren't defined by themselves, but by views, where as controllers for webservices are always stand-alone.
 
 ## 2. The constructor
@@ -61,6 +68,14 @@ Example implementation on a constructor
 		mapAction(HTTPMethod.SAVE, "SaveData", &saveData);
 	}
 
+*After v0.4.0*
+
+```
+this(TView view) {
+    super(view,this);
+}
+```
+
 # 4. Actions
 
 In this case *defaultAction* will be used to tell the user he needs to specify an action, *getData* will get some json data and save data will save some json data.
@@ -73,6 +88,16 @@ In this case *defaultAction* will be used to tell the user he needs to specify a
 		return Status.success;
 	}
 
+*After v0.4.0*
+
+```
+@HttpDefault Status defaultAction() {
+    view.message = "You must specify an action.";
+
+    return Status.success;
+}
+```
+
 # 6. getData
 
 	Status getData() {
@@ -82,6 +107,18 @@ In this case *defaultAction* will be used to tell the user he needs to specify a
 		
 		return json(data); // Returns the data as a json response
 	}
+
+*After v0.4.0*
+
+```
+@HttpAction(HTTPMethod.GET) Status getData() {
+    auto id = to!int(view.params[0]); // The first parameter is the id
+
+    auto data = Database.getData(id); // Gets data from the id
+
+    return json(data); // Returns the data as a json response
+}
+```
 
 *getData* can be called like */MyView/GetData/10000* where MyView is the view we call the action from, GetData is the route to the mapped action and 10000 is the first parameter specified.
 
@@ -97,6 +134,21 @@ In this case *defaultAction* will be used to tell the user he needs to specify a
 			"success": true
 		}});
 	}
+
+*After v0.4.0*
+
+```
+@HttpAction(HTTPMethod.POST) saveData() {
+    auto id = to!int(view.params[0]); // The first parameter is the id
+
+    Database.saveData(id, view.request.json); // Saves the json data to the specified id.
+		
+    // Returns a json response with a boolean set as true for success
+    return jsonString(q{{
+        "success": true
+    }});
+} 
+```
 
 *saveData* can be called like */MyView/SaveData/10000* where MyView is the view we call the action from, SaveData is the route to the mapped action and 10000 is the first parameter specified. The body of the request should be json data to save.
 
