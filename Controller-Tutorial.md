@@ -138,7 +138,7 @@ In this case *defaultAction* will be used to tell the user he needs to specify a
 *After v0.4.0*
 
 ```
-@HttpAction(HTTPMethod.POST) saveData() {
+@HttpAction(HTTPMethod.POST) Status saveData() {
     auto id = to!int(view.params[0]); // The first parameter is the id
 
     Database.saveData(id, view.request.json); // Saves the json data to the specified id.
