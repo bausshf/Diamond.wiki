@@ -23,7 +23,7 @@ Here is a complete list of the current syntax as of 0.2.32
 
     @(<span>The tags are escaped</span>)
 
-## Escaping Variables/Expressions (0.2.4+)
+## Escaping Variables/Expressions (0.3.0+)
 
     @$=variable_to_escape;
     @$=(expression_to_escape);
@@ -33,7 +33,7 @@ Here is a complete list of the current syntax as of 0.2.32
     @=escape(variable_to_escape);
     @=escape(expression_to_escape);
 
-### Example (0.2.4)
+### Example (0.3.0)
 
     @:auto foo = "<span>Bar</span>";
     @$=foo;
