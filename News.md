@@ -1,7 +1,7 @@
 A list of news (Will be moved to the site once ready)
 
 ## 2017-10-13
-* Version 0.2.4 is released.
+* Version 0.3.0 is released.
 * Allows for escaped expressions with a new syntax addition @$=expression;
 * Redirects implemented for controllers.
 * Views have new specialized rendering functionality.
