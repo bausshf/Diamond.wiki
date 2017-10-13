@@ -12,7 +12,7 @@ Controllers are simply classes that inherit from the *Controller* class. To crea
 *After v0.4.0*
 
 ```
-final class MyController(TView) : Controller(TView,MyController!TView) {
+final class MyController(TView) : Controller!(TView,MyController!TView) {
 }
 ```
 
